@@ -22,6 +22,14 @@
 <meta name="twitter:description" content="Strategy and product. Ventures built from zero, and case work on Beesline, Moskvich, VK, Gazprom Neft, MIPT and MTS.">
 <meta name="twitter:image" content="https://nisfaldam.vercel.app/og.png">
 
+<script type="module">
+  import { inject } from '@vercel/analytics';
+
+  if (import.meta.env.PROD) {
+    inject();
+  }
+</script>
+
 <!-- Fonts are served from this site (public/fonts), not from Google Fonts, so they load
      even where Google's font servers are blocked or slow. The three needed on the first
      screen are fetched early. -->
