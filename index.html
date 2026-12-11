@@ -30,6 +30,13 @@
   }
 </script>
 
+<script defer src="https://cloud.umami.is/script.js"
+        data-website-id="566a585a-4059-497c-81bb-92b717e6db49"
+        data-domains="nisfaldam.vercel.app"
+        data-auto-track="false"
+        data-exclude-search="true"
+        data-exclude-hash="true"></script>
+
 <!-- Fonts are served from this site (public/fonts), not from Google Fonts, so they load
      even where Google's font servers are blocked or slow. The three needed on the first
      screen are fetched early. -->
@@ -924,7 +931,7 @@
 
               <div class="about-row about-mono">
                 <span class="dx">Adam Al-Abed</span>
-                <a class="dx" href="mailto:adamalabedd@gmail.com">adamalabedd@gmail.com</a>
+                <a class="dx" href="mailto:adamalabedd@gmail.com" data-analytics-event="email_click">adamalabedd@gmail.com</a>
               </div>
             </article>
             <div class="shade" id="shade-back"></div>
@@ -1087,8 +1094,8 @@ const ABOUT_ADAM = {
     { label: 'Background', text: 'I am also a medical student. Medicine gave me discipline, resilience and the habit of looking for the root cause, not just the symptoms.' }
   ],
   links: [
-    { label: 'adamalabedd@gmail.com', href: 'mailto:adamalabedd@gmail.com' },
-    { label: 'CV / Resume', href: '/Adam_Al_Abed_CV.pdf' }
+    { label: 'adamalabedd@gmail.com', href: 'mailto:adamalabedd@gmail.com', analyticsEvent: 'email_click' },
+    { label: 'CV / Resume', href: '/Adam_Al_Abed_CV.pdf', analyticsEvent: 'cv_click' }
   ]
 };
 
@@ -1670,6 +1677,7 @@ function fillAbout() {
     const a = document.createElement('a');
     a.href = l.href;
     a.textContent = l.label;
+    a.dataset.analyticsEvent = l.analyticsEvent;
     if (!l.href.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
     links.appendChild(a);
   });
@@ -1721,6 +1729,7 @@ function fillProject(i) {
   if (next) ppNext.textContent = next.name + ' →';
   panel.scrollTop = 0;
   openIndex = i;
+  if (isCase) window.umami?.track('case_study_open', { case_study: p.name });
 }
 
 function showPanel() {
@@ -1758,6 +1767,10 @@ function closeProject() {
 document.getElementById('pp-close').addEventListener('click', closeProject);
 ppPrev.addEventListener('click', () => { const at = OPENABLE.indexOf(openIndex); if (at > 0) fillProject(OPENABLE[at - 1]); });
 ppNext.addEventListener('click', () => { const at = OPENABLE.indexOf(openIndex); if (at >= 0 && at < OPENABLE.length - 1) fillProject(OPENABLE[at + 1]); });
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[data-analytics-event]');
+  if (link) window.umami?.track(link.dataset.analyticsEvent);
+});
 
 // "Skip to projects": jump to the end of the scroll and put focus on the project list
 document.getElementById('skip').addEventListener('click', (e) => {
